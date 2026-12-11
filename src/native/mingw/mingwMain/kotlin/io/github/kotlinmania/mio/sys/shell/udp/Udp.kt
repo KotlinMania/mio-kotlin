@@ -2,9 +2,9 @@
 package io.github.kotlinmania.mio.sys.shell.udp
 
 import io.github.kotlinmania.rustlang.core.io.error.Error
-import io.github.kotlinmania.rustlang.core.net.UdpSocket
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.result.Result
+import io.github.kotlinmania.rustlang.std.net.UdpSocket
 
 public fun bind(arg0: SocketAddr): Result<UdpSocket, Error> {
     error("mio must be compiled with `os-poll` to run.")

@@ -43,7 +43,7 @@ import io.github.kotlinmania.rustlang.core.convert.num.from
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CShort
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CUshort
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
@@ -677,7 +677,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, io.github.
     fun checkEvents(got: EventMask, want: CShort): Boolean = (got and CInt.from(want)) != 0
     debugDetail(EventsDetails(EventMask), ::checkEvents, POLLIN, POLLPRI, POLLOUT, POLLRDNORM, POLLRDBAND, POLLWRNORM, POLLWRBAND, POLLERR, POLLHUP)
     return run {
-        debugStructNew(f, "port_event")
+        DebugStruct(f, "port_event")
             .field("events", EventsDetails(event.value.portevEvents))
             .field("source", event.value.portevSource)
             .field("object", event.value.portevObject)

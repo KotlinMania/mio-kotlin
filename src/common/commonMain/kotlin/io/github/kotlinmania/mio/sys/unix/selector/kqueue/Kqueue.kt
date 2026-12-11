@@ -97,7 +97,7 @@ import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.alloc.vec.withCapacity
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
@@ -434,7 +434,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, io.github.
     val data = event.value.data
     val udata = event.value.udata
     return run {
-        debugStructNew(f, "kevent")
+        DebugStruct(f, "kevent")
             .field("ident", ident)
             .field("filter", FilterDetails(event.value.filter))
             .field("flags", FlagsDetails(event.value.flags))

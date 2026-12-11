@@ -28,13 +28,13 @@ import io.github.kotlinmania.rustlang.core.mem.maybeuninit.MaybeUninit
 import io.github.kotlinmania.rustlang.core.mem.mutPtrFromRustCast
 import io.github.kotlinmania.rustlang.core.mem.sizeOf
 import io.github.kotlinmania.rustlang.core.mem.withStackFrame
-import io.github.kotlinmania.rustlang.core.net.TcpListener
-import io.github.kotlinmania.rustlang.core.net.TcpStream
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.asMutPtr
 import io.github.kotlinmania.rustlang.core.slice.asPtr
+import io.github.kotlinmania.rustlang.std.net.TcpListener
+import io.github.kotlinmania.rustlang.std.net.TcpStream
 import io.github.kotlinmania.rustlang.std.os.fd.asRawFd
 
 public fun newForAddr(address: SocketAddr): Result<CInt, Error> {

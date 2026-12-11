@@ -60,7 +60,7 @@ import io.github.kotlinmania.rustlang.std.os.windows.io.RawSocket
  * ```kotlin
  */
 public open class TcpListener internal constructor(
-    innerCtorArg: IoSource<io.github.kotlinmania.rustlang.core.net.TcpListener>,
+    innerCtorArg: IoSource<io.github.kotlinmania.rustlang.std.net.TcpListener>,
 ) : Source,
     IntoRawFd,
     AsRawFd,
@@ -70,7 +70,7 @@ public open class TcpListener internal constructor(
     AsRawSocket,
     FromRawSocket,
     AsSocket {
-    public var inner: IoSource<io.github.kotlinmania.rustlang.core.net.TcpListener> = innerCtorArg
+    public var inner: IoSource<io.github.kotlinmania.rustlang.std.net.TcpListener> = innerCtorArg
         internal set
 
     /**
@@ -141,7 +141,7 @@ public open class TcpListener internal constructor(
 
     public companion object {
         public operator fun invoke(
-            inner: IoSource<io.github.kotlinmania.rustlang.core.net.TcpListener>,
+            inner: IoSource<io.github.kotlinmania.rustlang.std.net.TcpListener>,
         ): TcpListener = TcpListener(
             innerCtorArg = inner,
         )
@@ -201,7 +201,7 @@ public open class TcpListener internal constructor(
          * about the underlying listener; it is left up to the user to set it
          * into non-blocking mode.
          */
-        public fun fromStd(listener: io.github.kotlinmania.rustlang.core.net.TcpListener): TcpListener = TcpListener(inner = IoSource.new(listener))
+        public fun fromStd(listener: io.github.kotlinmania.rustlang.std.net.TcpListener): TcpListener = TcpListener(inner = IoSource.new(listener))
 
         /**
          * Converts a `RawFd` to a `TcpListener`.
@@ -249,12 +249,12 @@ public fun fromOwnedFd(tcpListener: TcpListener): OwnedFd = OwnedFd.from(tcpList
 
 public fun fromOwnedSocket(tcpListener: TcpListener): OwnedSocket = OwnedSocket.from(tcpListener.inner.intoInner())
 
-public fun fromTcpListener(listener: TcpListener): io.github.kotlinmania.rustlang.core.net.TcpListener {
+public fun fromTcpListener(listener: TcpListener): io.github.kotlinmania.rustlang.std.net.TcpListener {
     // Safety: This is safe since we are extracting the raw fd from a well-constructed
     // mio.net.TcpListener which ensures that we actually pass in a valid file
     // descriptor/socket
     return run {
-        io.github.kotlinmania.rustlang.core.net.TcpListener.fromRawFd(listener.intoRawFd())
-        io.github.kotlinmania.rustlang.core.net.TcpListener.fromRawSocket(listener.intoRawSocket())
+        io.github.kotlinmania.rustlang.std.net.TcpListener.fromRawFd(listener.intoRawFd())
+        io.github.kotlinmania.rustlang.std.net.TcpListener.fromRawSocket(listener.intoRawSocket())
     }
 }

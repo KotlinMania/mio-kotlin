@@ -9,7 +9,6 @@ import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.maybeuninit.MaybeUninit
 import io.github.kotlinmania.rustlang.core.mem.sizeOf
 import io.github.kotlinmania.rustlang.core.mem.withStackFrame
-import io.github.kotlinmania.rustlang.core.net.UdpSocket
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.ptr.constptr.cast
 import io.github.kotlinmania.rustlang.core.ptr.constptr.read
@@ -18,6 +17,7 @@ import io.github.kotlinmania.rustlang.core.ptr.mutptr.read
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.asMutPtr
 import io.github.kotlinmania.rustlang.core.slice.asPtr
+import io.github.kotlinmania.rustlang.std.net.UdpSocket
 import io.github.kotlinmania.windowssys.windows.win32.networking.winsock.IPPROTO_IPV6
 import io.github.kotlinmania.windowssys.windows.win32.networking.winsock.IPV6_V6ONLY
 import io.github.kotlinmania.windowssys.windows.win32.networking.winsock.SOCKET_ERROR

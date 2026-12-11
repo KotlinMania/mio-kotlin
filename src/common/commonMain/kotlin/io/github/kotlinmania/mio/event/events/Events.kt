@@ -2,8 +2,8 @@
 package io.github.kotlinmania.mio.event.events
 
 import io.github.kotlinmania.mio.event.event.Event
+import io.github.kotlinmania.rustlang.core.fmt.DebugList
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugListNew
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.len
 import io.github.kotlinmania.rustlang.core.str.len
@@ -143,7 +143,7 @@ public open class Events(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugListNew(f).entries(this).finish()
+            DebugList(f).entries(this).finish()
             Result.Ok<Unit, Error>(Unit)
         }
 

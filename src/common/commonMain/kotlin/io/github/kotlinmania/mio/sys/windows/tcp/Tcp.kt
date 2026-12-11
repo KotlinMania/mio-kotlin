@@ -6,11 +6,11 @@ import io.github.kotlinmania.mio.sys.windows.net.socketAddr
 import io.github.kotlinmania.mio.sys.windows.syscall
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
-import io.github.kotlinmania.rustlang.core.net.TcpListener
-import io.github.kotlinmania.rustlang.core.net.TcpStream
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.asPtr
+import io.github.kotlinmania.rustlang.std.net.TcpListener
+import io.github.kotlinmania.rustlang.std.net.TcpStream
 import io.github.kotlinmania.windowssys.win32.networking.WinSock
 import io.github.kotlinmania.windowssys.windows.win32.networking.winsock.SOCKET_ERROR
 import io.github.kotlinmania.windowssys.windows.win32.networking.winsock.SOCK_STREAM

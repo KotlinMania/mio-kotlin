@@ -104,13 +104,13 @@ import io.github.kotlinmania.rustlang.std.os.fd.asRawFd
  * ```kotlin
  */
 public open class UdpSocket internal constructor(
-    innerCtorArg: IoSource<io.github.kotlinmania.rustlang.core.net.UdpSocket>,
+    innerCtorArg: IoSource<io.github.kotlinmania.rustlang.std.net.UdpSocket>,
 ) : Source,
     IntoRawFd,
     AsRawFd,
     FromRawFd,
     AsFd {
-    public var inner: IoSource<io.github.kotlinmania.rustlang.core.net.UdpSocket> = innerCtorArg
+    public var inner: IoSource<io.github.kotlinmania.rustlang.std.net.UdpSocket> = innerCtorArg
         internal set
 
     // This assertion is almost, but not quite, universal.  It fails on
@@ -579,7 +579,7 @@ public open class UdpSocket internal constructor(
 
     public companion object {
         public operator fun invoke(
-            inner: IoSource<io.github.kotlinmania.rustlang.core.net.UdpSocket>,
+            inner: IoSource<io.github.kotlinmania.rustlang.std.net.UdpSocket>,
         ): UdpSocket = UdpSocket(
             innerCtorArg = inner,
         )
@@ -621,7 +621,7 @@ public open class UdpSocket internal constructor(
          * about the underlying socket; it is left up to the user to set it in
          * non-blocking mode.
          */
-        public fun fromStd(socket: io.github.kotlinmania.rustlang.core.net.UdpSocket): UdpSocket = UdpSocket(inner = IoSource.new(socket))
+        public fun fromStd(socket: io.github.kotlinmania.rustlang.std.net.UdpSocket): UdpSocket = UdpSocket(inner = IoSource.new(socket))
 
         /**
          * Converts a `RawFd` to a `UdpSocket`.
@@ -647,11 +647,11 @@ public open class UdpSocket internal constructor(
 
 public fun fromOwnedFd(udpSocket: UdpSocket): OwnedFd = OwnedFd.from(udpSocket.inner.intoInner())
 
-public fun fromUdpSocket(socket: UdpSocket): io.github.kotlinmania.rustlang.core.net.UdpSocket {
+public fun fromUdpSocket(socket: UdpSocket): io.github.kotlinmania.rustlang.std.net.UdpSocket {
     // Safety: This is safe since we are extracting the raw fd from a well-constructed
     // mio.net.UdpSocket which ensures that we actually pass in a valid file
     // descriptor/socket
     return run {
-        io.github.kotlinmania.rustlang.core.net.UdpSocket.fromRawFd(socket.intoRawFd())
+        io.github.kotlinmania.rustlang.std.net.UdpSocket.fromRawFd(socket.intoRawFd())
     }
 }

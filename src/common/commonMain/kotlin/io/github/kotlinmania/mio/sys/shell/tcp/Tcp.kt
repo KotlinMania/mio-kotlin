@@ -2,10 +2,10 @@
 package io.github.kotlinmania.mio.sys.shell.tcp
 
 import io.github.kotlinmania.rustlang.core.io.error.Error
-import io.github.kotlinmania.rustlang.core.net.TcpListener
-import io.github.kotlinmania.rustlang.core.net.TcpStream
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.result.Result
+import io.github.kotlinmania.rustlang.std.net.TcpListener
+import io.github.kotlinmania.rustlang.std.net.TcpStream
 
 public fun newForAddr(arg0: SocketAddr): Result<Int, Error> {
     error("mio must be compiled with `os-poll` to run.")
