@@ -1,0 +1,7 @@
+mio-kotlin
+
+This Kotlin Multiplatform port takes the upstream Rust crate files from:
+  https://github.com/tokio-rs/mio
+
+Upstream files mirrored here:
+  LICENSE - copied unchanged from the upstream mio 1.2.5 crate.

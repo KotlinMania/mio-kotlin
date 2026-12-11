@@ -1,0 +1,23 @@
+{
+  "type": "port",
+  "name": "mio-kotlin",
+  "source": {
+    "path": "tmp/mio-1.2.5/src",
+    "lang": "rust"
+  },
+  "target": {
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/mio",
+    "lang": "kotlin"
+  },
+  "checks": {
+    "deep": true,
+    "missing": true,
+    "todos": true,
+    "lint": true
+  },
+  "reexport_modules": [
+    "lib",
+    "lib.rs",
+    "mio/src/lib.rs"
+  ]
+}
