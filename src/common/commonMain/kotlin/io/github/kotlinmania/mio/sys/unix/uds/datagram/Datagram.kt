@@ -1,9 +1,9 @@
 // port-lint: source sys/unix/uds/datagram.rs
 package io.github.kotlinmania.mio.sys.unix.uds.datagram
 
-import io.github.kotlinmania.libc.AF_UNIX
-import io.github.kotlinmania.libc.SOCK_DGRAM
-import io.github.kotlinmania.libc.bind
+import io.github.kotlinmania.libc.fuchsia.AF_UNIX
+import io.github.kotlinmania.libc.fuchsia.SOCK_DGRAM
+import io.github.kotlinmania.libc.fuchsia.bind
 import io.github.kotlinmania.mio.sys.unix.net.newSocket
 import io.github.kotlinmania.mio.sys.unix.uds.unixAddr
 import io.github.kotlinmania.rustlang.core.io.error.Error
@@ -19,7 +19,7 @@ public fun bindAddr(address: SocketAddr): Result<UnixDatagram, Error> {
     val (unixAddress, addrlen) = unixAddr(address)
     val sockaddr = (constPtrFromRustCast(unixAddress)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
     when (val tryResult = run {
-        val res = bind(socket.asRawFd(), sockaddr, addrlen.toInt())
+        val res = bind(socket.asRawFd(), sockaddr, addrlen)
         if (res < 0) {
             Result.Err<UnixDatagram, Error>(Error.lastOsError())
         } else {

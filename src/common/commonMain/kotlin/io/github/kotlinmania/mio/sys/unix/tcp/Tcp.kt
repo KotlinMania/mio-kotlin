@@ -1,22 +1,22 @@
 // port-lint: source sys/unix/tcp.rs
 package io.github.kotlinmania.mio.sys.unix.tcp
 
-import io.github.kotlinmania.libc.AF_INET
-import io.github.kotlinmania.libc.AF_INET6
-import io.github.kotlinmania.libc.EINPROGRESS
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.F_SETFL
-import io.github.kotlinmania.libc.O_NONBLOCK
-import io.github.kotlinmania.libc.SOCK_CLOEXEC
-import io.github.kotlinmania.libc.SOCK_NONBLOCK
-import io.github.kotlinmania.libc.SOCK_STREAM
-import io.github.kotlinmania.libc.SOL_SOCKET
-import io.github.kotlinmania.libc.SO_REUSEADDR
-import io.github.kotlinmania.libc.SockaddrStorage
-import io.github.kotlinmania.libc.accept4
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.setsockopt
+import io.github.kotlinmania.libc.fuchsia.AF_INET
+import io.github.kotlinmania.libc.fuchsia.AF_INET6
+import io.github.kotlinmania.libc.fuchsia.EINPROGRESS
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.F_SETFL
+import io.github.kotlinmania.libc.fuchsia.O_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOCK_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.SOCK_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOCK_STREAM
+import io.github.kotlinmania.libc.fuchsia.SOL_SOCKET
+import io.github.kotlinmania.libc.fuchsia.SO_REUSEADDR
+import io.github.kotlinmania.libc.fuchsia.SockaddrStorage
+import io.github.kotlinmania.libc.fuchsia.accept4
+import io.github.kotlinmania.libc.fuchsia.fcntl
+import io.github.kotlinmania.libc.fuchsia.setsockopt
 import io.github.kotlinmania.mio.sys.unix.net.newSocket
 import io.github.kotlinmania.mio.sys.unix.net.socketAddr
 import io.github.kotlinmania.mio.sys.unix.net.toSocketAddr
@@ -49,7 +49,7 @@ public fun newForAddr(address: SocketAddr): Result<CInt, Error> {
 public fun bind(socket: TcpListener, addr: SocketAddr): Result<Unit, Error> {
     val (rawAddr, rawAddrLength) = socketAddr(addr)
     when (val tryResult = run {
-        val res = io.github.kotlinmania.libc.bind(socket.asRawFd(), rawAddr.asPtr(), rawAddrLength.toInt())
+        val res = io.github.kotlinmania.libc.fuchsia.bind(socket.asRawFd(), rawAddr.asPtr(), rawAddrLength)
         if (res < 0) {
             Result.Err<Unit, Error>(Error.lastOsError())
         } else {
@@ -66,7 +66,7 @@ public fun connect(socket: TcpStream, addr: SocketAddr): Result<Unit, Error> {
     val (rawAddr, rawAddrLength) = socketAddr(addr)
     return run {
         val matchVal = run {
-        val res = io.github.kotlinmania.libc.connect(socket.asRawFd(), rawAddr.asPtr(), rawAddrLength.toInt())
+        val res = io.github.kotlinmania.libc.fuchsia.connect(socket.asRawFd(), rawAddr.asPtr(), rawAddrLength)
         if (res < 0) {
             Result.Err<Result<Unit>, Error>(Error.lastOsError())
         } else {
@@ -85,7 +85,7 @@ public fun connect(socket: TcpStream, addr: SocketAddr): Result<Unit, Error> {
 
 public fun listen(socket: TcpListener, backlog: Int): Result<Unit, Error> {
     when (val tryResult = run {
-        val res = io.github.kotlinmania.libc.listen(socket.asRawFd(), backlog)
+        val res = io.github.kotlinmania.libc.fuchsia.listen(socket.asRawFd(), backlog)
         if (res < 0) {
             Result.Err<Result<Unit>, Error>(Error.lastOsError())
         } else {
@@ -102,7 +102,7 @@ public fun setReuseaddr(socket: TcpListener, reuseaddr: Boolean): Result<Unit, E
     return withStackFrame { stackFrame ->
         val localStorageL46C4 = stackFrame.alloc(PrimitiveLayouts.I32, (if (reuseaddr) 1 else 0))
         when (val tryResult = run {
-            val res = setsockopt(socket.asRawFd(), SOL_SOCKET, SO_REUSEADDR, (ConstPtr(localStorageL46C4.rawAddress)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, (sizeOf<CInt>(typeLayoutT = PrimitiveLayouts.I32).toUInt()).toInt())
+            val res = setsockopt(socket.asRawFd(), SOL_SOCKET, SO_REUSEADDR, (ConstPtr(localStorageL46C4.rawAddress)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, sizeOf<CInt>(typeLayoutT = PrimitiveLayouts.I32).toUInt())
             if (res < 0) {
                 Result.Err<Unit, Error>(Error.lastOsError())
             } else {
@@ -137,7 +137,7 @@ public fun accept(listener: TcpListener): Result<Pair<TcpStream, SocketAddr>, Er
         // Emscripten's `accept4(2)` ignores its flags argument.
         val stream1 =
             when (val tryResult = run {
-                val res1 = io.github.kotlinmania.libc.accept(listener.asRawFd(), mutPtrFromRustCast(addr.asMutPtr()), localStorageL59C4)
+                val res1 = io.github.kotlinmania.libc.fuchsia.accept(listener.asRawFd(), mutPtrFromRustCast(addr.asMutPtr()), localStorageL59C4)
                 if (res1 < 0) {
                     Result.Err<Pair<TcpStream, SocketAddr>, Error>(Error.lastOsError())
                 } else {

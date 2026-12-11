@@ -1,95 +1,96 @@
 // port-lint: source sys/unix/selector/kqueue.rs
 package io.github.kotlinmania.mio.sys.unix.selector.kqueue
 
-import io.github.kotlinmania.libc.EINTR
-import io.github.kotlinmania.libc.ENOENT
-import io.github.kotlinmania.libc.EPIPE
-import io.github.kotlinmania.libc.EVFILT_AIO
-import io.github.kotlinmania.libc.EVFILT_EMPTY
-import io.github.kotlinmania.libc.EVFILT_EXCEPT
-import io.github.kotlinmania.libc.EVFILT_FS
-import io.github.kotlinmania.libc.EVFILT_LIO
-import io.github.kotlinmania.libc.EVFILT_MACHPORT
-import io.github.kotlinmania.libc.EVFILT_PROC
-import io.github.kotlinmania.libc.EVFILT_PROCDESC
-import io.github.kotlinmania.libc.EVFILT_READ
-import io.github.kotlinmania.libc.EVFILT_SENDFILE
-import io.github.kotlinmania.libc.EVFILT_SIGNAL
-import io.github.kotlinmania.libc.EVFILT_TIMER
-import io.github.kotlinmania.libc.EVFILT_USER
-import io.github.kotlinmania.libc.EVFILT_VM
-import io.github.kotlinmania.libc.EVFILT_VNODE
-import io.github.kotlinmania.libc.EVFILT_WRITE
-import io.github.kotlinmania.libc.EV_ADD
-import io.github.kotlinmania.libc.EV_CLEAR
-import io.github.kotlinmania.libc.EV_DELETE
-import io.github.kotlinmania.libc.EV_DISABLE
-import io.github.kotlinmania.libc.EV_DISPATCH
-import io.github.kotlinmania.libc.EV_DROP
-import io.github.kotlinmania.libc.EV_ENABLE
-import io.github.kotlinmania.libc.EV_EOF
-import io.github.kotlinmania.libc.EV_ERROR
-import io.github.kotlinmania.libc.EV_FLAG0
-import io.github.kotlinmania.libc.EV_FLAG1
-import io.github.kotlinmania.libc.EV_NODATA
-import io.github.kotlinmania.libc.EV_ONESHOT
-import io.github.kotlinmania.libc.EV_OOBAND
-import io.github.kotlinmania.libc.EV_POLL
-import io.github.kotlinmania.libc.EV_RECEIPT
-import io.github.kotlinmania.libc.EV_SYSFLAGS
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.Kevent
-import io.github.kotlinmania.libc.NOTE_ABSOLUTE
-import io.github.kotlinmania.libc.NOTE_ATTRIB
-import io.github.kotlinmania.libc.NOTE_BACKGROUND
-import io.github.kotlinmania.libc.NOTE_CHILD
-import io.github.kotlinmania.libc.NOTE_CRITICAL
-import io.github.kotlinmania.libc.NOTE_DELETE
-import io.github.kotlinmania.libc.NOTE_EOF
-import io.github.kotlinmania.libc.NOTE_EXEC
-import io.github.kotlinmania.libc.NOTE_EXIT
-import io.github.kotlinmania.libc.NOTE_EXITSTATUS
-import io.github.kotlinmania.libc.NOTE_EXIT_CSERROR
-import io.github.kotlinmania.libc.NOTE_EXIT_DECRYPTFAIL
-import io.github.kotlinmania.libc.NOTE_EXIT_DETAIL
-import io.github.kotlinmania.libc.NOTE_EXIT_DETAIL_MASK
-import io.github.kotlinmania.libc.NOTE_EXIT_MEMORY
-import io.github.kotlinmania.libc.NOTE_EXTEND
-import io.github.kotlinmania.libc.NOTE_FFAND
-import io.github.kotlinmania.libc.NOTE_FFCOPY
-import io.github.kotlinmania.libc.NOTE_FFCTRLMASK
-import io.github.kotlinmania.libc.NOTE_FFLAGSMASK
-import io.github.kotlinmania.libc.NOTE_FFNOP
-import io.github.kotlinmania.libc.NOTE_FFOR
-import io.github.kotlinmania.libc.NOTE_FORK
-import io.github.kotlinmania.libc.NOTE_LEEWAY
-import io.github.kotlinmania.libc.NOTE_LINK
-import io.github.kotlinmania.libc.NOTE_LOWAT
-import io.github.kotlinmania.libc.NOTE_MSECONDS
-import io.github.kotlinmania.libc.NOTE_NONE
-import io.github.kotlinmania.libc.NOTE_NSECONDS
-import io.github.kotlinmania.libc.NOTE_OOB
-import io.github.kotlinmania.libc.NOTE_PDATAMASK
-import io.github.kotlinmania.libc.NOTE_RENAME
-import io.github.kotlinmania.libc.NOTE_REVOKE
-import io.github.kotlinmania.libc.NOTE_SECONDS
-import io.github.kotlinmania.libc.NOTE_SIGNAL
-import io.github.kotlinmania.libc.NOTE_TRACK
-import io.github.kotlinmania.libc.NOTE_TRACKERR
-import io.github.kotlinmania.libc.NOTE_TRIGGER
-import io.github.kotlinmania.libc.NOTE_TRUNCATE
-import io.github.kotlinmania.libc.NOTE_USECONDS
-import io.github.kotlinmania.libc.NOTE_VM_ERROR
-import io.github.kotlinmania.libc.NOTE_VM_PRESSURE
-import io.github.kotlinmania.libc.NOTE_VM_PRESSURE_SUDDEN_TERMINATE
-import io.github.kotlinmania.libc.NOTE_VM_PRESSURE_TERMINATE
-import io.github.kotlinmania.libc.NOTE_WRITE
-import io.github.kotlinmania.libc.Timespec
 import io.github.kotlinmania.libc.clong.From
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.kqueue
+import io.github.kotlinmania.libc.fuchsia.EINTR
+import io.github.kotlinmania.libc.fuchsia.ENOENT
+import io.github.kotlinmania.libc.fuchsia.EPIPE
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.Timespec
+import io.github.kotlinmania.libc.fuchsia.fcntl
 import io.github.kotlinmania.libc.timet.MAX
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_AIO
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_FS
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_MACHPORT
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_SIGNAL
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_TIMER
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_USER
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_VM
+import io.github.kotlinmania.libc.unix.bsd.apple.EVFILT_VNODE
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_DISABLE
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_DISPATCH
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_ENABLE
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_FLAG0
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_FLAG1
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_OOBAND
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_POLL
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_RECEIPT
+import io.github.kotlinmania.libc.unix.bsd.apple.EV_SYSFLAGS
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_ABSOLUTE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_ATTRIB
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_BACKGROUND
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_CHILD
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_CRITICAL
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_DELETE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXEC
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXITSTATUS
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXIT_CSERROR
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXIT_DECRYPTFAIL
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXIT_DETAIL
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXIT_DETAIL_MASK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXIT_MEMORY
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_EXTEND
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FFAND
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FFCOPY
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FFCTRLMASK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FFLAGSMASK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FFNOP
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FFOR
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_FORK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_LEEWAY
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_LINK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_LOWAT
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_NONE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_NSECONDS
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_PDATAMASK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_RENAME
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_REVOKE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_SECONDS
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_SIGNAL
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_TRACK
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_TRACKERR
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_TRIGGER
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_USECONDS
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_VM_ERROR
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_VM_PRESSURE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_VM_PRESSURE_SUDDEN_TERMINATE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_VM_PRESSURE_TERMINATE
+import io.github.kotlinmania.libc.unix.bsd.apple.NOTE_WRITE
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.dragonfly.EVFILT_EXCEPT
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.dragonfly.EV_NODATA
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.dragonfly.NOTE_OOB
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.freebsd.EVFILT_EMPTY
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.freebsd.EVFILT_LIO
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.freebsd.EVFILT_PROCDESC
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.freebsd.EVFILT_SENDFILE
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.freebsd.EV_DROP
+import io.github.kotlinmania.libc.unix.bsd.freebsdlike.freebsd.NOTE_MSECONDS
+import io.github.kotlinmania.libc.unix.bsd.kqueue
+import io.github.kotlinmania.libc.unix.bsd.netbsdlike.openbsd.NOTE_EOF
+import io.github.kotlinmania.libc.unix.bsd.netbsdlike.openbsd.NOTE_TRUNCATE
+import io.github.kotlinmania.libc.unix.haiku.EVFILT_PROC
+import io.github.kotlinmania.libc.unix.haiku.EVFILT_READ
+import io.github.kotlinmania.libc.unix.haiku.EVFILT_WRITE
+import io.github.kotlinmania.libc.unix.haiku.EV_ADD
+import io.github.kotlinmania.libc.unix.haiku.EV_CLEAR
+import io.github.kotlinmania.libc.unix.haiku.EV_DELETE
+import io.github.kotlinmania.libc.unix.haiku.EV_EOF
+import io.github.kotlinmania.libc.unix.haiku.EV_ERROR
+import io.github.kotlinmania.libc.unix.haiku.EV_ONESHOT
+import io.github.kotlinmania.libc.unix.haiku.Kevent
+import io.github.kotlinmania.libc.unix.haiku.NOTE_EXIT
+import io.github.kotlinmania.libc.unix.haiku.kevent
 import io.github.kotlinmania.mio.interest.Interest
 import io.github.kotlinmania.mio.sys.unix.selector.kqueue.statelessiosource.IoSourceState
 import io.github.kotlinmania.mio.token.Token
@@ -157,7 +158,7 @@ public open class Selector(
         val timeout2 = run { val optRecv0 = timeout1?.let({ s -> constPtrFromRustCast(s) }); val optDefault0 = MutPtr(0L); optRecv0 ?: optDefault0 }
         events.clear()
         return run {
-            val res = Kevent(this.kq.asRawFd(), ConstPtr(0L), 0, events.asMutPtr().cast(), events.capacity(), timeout2)
+            val res = kevent(this.kq.asRawFd(), ConstPtr(0L), 0, events.asMutPtr().cast(), events.capacity(), timeout2)
             if (res < 0) {
                 Result.Err<Unit, Error>(Error.lastOsError())
             } else {
@@ -246,7 +247,7 @@ public open class Selector(
         kevent.fflags = NOTE_TRIGGER
         val kq = this.kq.asRawFd()
         when (val tryResult = run {
-            val res = Kevent(kq, kevent, 1, MutPtr(0L), 0, ConstPtr(0L))
+            val res = kevent(kq, kevent, 1, MutPtr(0L), 0, ConstPtr(0L))
             if (res < 0) {
                 Result.Err<Unit, Error>(Error.lastOsError())
             } else {
@@ -298,7 +299,7 @@ public open class Selector(
  */
 internal fun keventRegister(kq: RawFd, changes: MutableList<Kevent>, ignoredErrors: List<Long>): Result<Unit, Error> =
     run {
-        val res = Kevent(kq, changes.asPtr(), changes.size, changes.asMutPtr(), changes.size, ConstPtr(0L))
+        val res = kevent(kq, changes.asPtr(), changes.size, changes.asMutPtr(), changes.size, ConstPtr(0L))
         if (res < 0) {
             Result.Err<Unit, Error>(Error.lastOsError())
         } else {
@@ -325,7 +326,7 @@ internal fun checkErrors(events: List<Kevent>, ignoredErrors: List<Long>): Resul
         val data = event.data
         // Check for the error flag, the actual error will be in the `data`
         // field.
-        if ((event.flags and EV_ERROR != 0) && data != 0 && !ignoredErrors.contains(data)) {
+        if ((event.flags and EV_ERROR != 0u.toUShort()) && data != 0 && !ignoredErrors.contains(data)) {
             return Result.Err<Unit, Error>(Error.fromRawOsError(data.toInt()))
         }
     }
@@ -406,11 +407,11 @@ public fun isReadable(event: Event): Boolean =
 
 public fun isWritable(event: Event): Boolean = event.value.filter == EVFILT_WRITE
 
-public fun isError(event: Event): Boolean = (event.value.flags and EV_ERROR) != 0 || (event.value.flags and EV_EOF) != 0 && event.value.fflags != 0
+public fun isError(event: Event): Boolean = (event.value.flags and EV_ERROR) != 0u.toUShort() || (event.value.flags and EV_EOF) != 0u.toUShort() && event.value.fflags != 0u
 
-public fun isReadClosed(event: Event): Boolean = event.value.filter == EVFILT_READ && event.value.flags and EV_EOF != 0
+public fun isReadClosed(event: Event): Boolean = event.value.filter == EVFILT_READ && event.value.flags and EV_EOF != 0u.toUShort()
 
-public fun isWriteClosed(event: Event): Boolean = event.value.filter == EVFILT_WRITE && event.value.flags and EV_EOF != 0
+public fun isWriteClosed(event: Event): Boolean = event.value.filter == EVFILT_WRITE && event.value.flags and EV_EOF != 0u.toUShort()
 
 public fun isPriority(arg0: Event): Boolean {
     // kqueue doesn't have priority indicators.
