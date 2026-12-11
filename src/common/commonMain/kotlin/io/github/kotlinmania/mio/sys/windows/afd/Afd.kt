@@ -4,7 +4,7 @@ package io.github.kotlinmania.mio.sys.windows.afd
 import io.github.kotlinmania.mio.sys.windows.iocp.CompletionPort
 import io.github.kotlinmania.rustlang.alloc.io.error.new
 import io.github.kotlinmania.rustlang.alloc.string.RustAllocString
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
@@ -158,7 +158,7 @@ public open class AfdPollInfo(
 ) {
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "AfdPollInfo").finish()
+            DebugStruct(f, "AfdPollInfo").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

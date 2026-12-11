@@ -68,7 +68,7 @@ import io.github.kotlinmania.rustlang.std.os.windows.io.RawSocket
  * ```kotlin
  */
 public open class TcpStream internal constructor(
-    innerCtorArg: IoSource<io.github.kotlinmania.rustlang.core.net.TcpStream>,
+    innerCtorArg: IoSource<io.github.kotlinmania.rustlang.std.net.TcpStream>,
 ) : Read<TcpStream>,
     Write<TcpStream>,
     Source,
@@ -80,7 +80,7 @@ public open class TcpStream internal constructor(
     AsRawSocket,
     FromRawSocket,
     AsSocket {
-    public var inner: IoSource<io.github.kotlinmania.rustlang.core.net.TcpStream> = innerCtorArg
+    public var inner: IoSource<io.github.kotlinmania.rustlang.std.net.TcpStream> = innerCtorArg
         internal set
 
     public override fun byRef(): TcpStream = this
@@ -273,7 +273,7 @@ public open class TcpStream internal constructor(
 
     public companion object {
         public operator fun invoke(
-            inner: IoSource<io.github.kotlinmania.rustlang.core.net.TcpStream>,
+            inner: IoSource<io.github.kotlinmania.rustlang.std.net.TcpStream>,
         ): TcpStream = TcpStream(
             innerCtorArg = inner,
         )
@@ -338,7 +338,7 @@ public open class TcpStream internal constructor(
          * should already be connected via some other means (be it manually, or
          * the standard library).
          */
-        public fun fromStd(stream: io.github.kotlinmania.rustlang.core.net.TcpStream): TcpStream = TcpStream(inner = IoSource.new(stream))
+        public fun fromStd(stream: io.github.kotlinmania.rustlang.std.net.TcpStream): TcpStream = TcpStream(inner = IoSource.new(stream))
 
         /**
          * Converts a `RawFd` to a `TcpStream`.
@@ -386,12 +386,12 @@ public fun fromOwnedFd(tcpStream: TcpStream): OwnedFd = OwnedFd.from(tcpStream.i
 
 public fun fromOwnedSocket(tcpStream: TcpStream): OwnedSocket = OwnedSocket.from(tcpStream.inner.intoInner())
 
-public fun fromTcpStream(stream: TcpStream): io.github.kotlinmania.rustlang.core.net.TcpStream {
+public fun fromTcpStream(stream: TcpStream): io.github.kotlinmania.rustlang.std.net.TcpStream {
     // Safety: This is safe since we are extracting the raw fd from a well-constructed
     // mio.net.TcpStream which ensures that we actually pass in a valid file
     // descriptor/socket
     return run {
-        io.github.kotlinmania.rustlang.core.net.TcpStream.fromRawFd(stream.intoRawFd())
-        io.github.kotlinmania.rustlang.core.net.TcpStream.fromRawSocket(stream.intoRawSocket())
+        io.github.kotlinmania.rustlang.std.net.TcpStream.fromRawFd(stream.intoRawFd())
+        io.github.kotlinmania.rustlang.std.net.TcpStream.fromRawSocket(stream.intoRawSocket())
     }
 }

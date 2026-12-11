@@ -3,8 +3,8 @@ package io.github.kotlinmania.mio.event.event
 
 import io.github.kotlinmania.mio.sys.windows.event.debugDetails
 import io.github.kotlinmania.mio.token.Token
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.TransparentTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.TypeLayout
@@ -214,7 +214,7 @@ public open class Event internal constructor(
      */
     public open fun fmt(f: StringBuilder): Result<Unit, Error> {
         val alternate = false
-        val d = debugStructNew(f, "Event")
+        val d = DebugStruct(f, "Event")
         d
             .field("token", this.token())
             .field("readable", this.isReadable())

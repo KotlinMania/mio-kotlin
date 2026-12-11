@@ -143,7 +143,7 @@ public fun accept(listener: UnixListener): Result<Pair<UnixStream, SocketAddr>, 
         var path = rustDerefPtr<List<UByte>>(((constPtrFromRustCast((localStorageL61C4.read())!!.sunPath[0 until pathLen])).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }))
         // Remove last null as `SocketAddr.fromPathname` doesn't accept it.
         run {
-            val matchVal = path.last()
+            val matchVal = path.lastOrNull()
             if (true) {
                 path = ((path).subList(0, path.size - 1))
             }

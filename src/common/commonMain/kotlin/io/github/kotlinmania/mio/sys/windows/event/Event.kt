@@ -16,8 +16,8 @@ import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.alloc.vec.withCapacity
 import io.github.kotlinmania.rustlang.core.convert.num.from
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
@@ -111,7 +111,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, Error> {
     fun checkFlags(got: UInt, want: UInt): Boolean = (got and want) != 0u
     debugDetail(FlagsDetails(u32), ::checkFlags, POLL_RECEIVE, POLL_RECEIVE_EXPEDITED, POLL_SEND, POLL_DISCONNECT, POLL_ABORT, POLL_LOCAL_CLOSE, POLL_CONNECT, POLL_ACCEPT, POLL_CONNECT_FAIL)
     return run {
-        debugStructNew(f, "event")
+        DebugStruct(f, "event")
             .field("flags", FlagsDetails(event.flags))
             .field("data", event.data)
             .finish()

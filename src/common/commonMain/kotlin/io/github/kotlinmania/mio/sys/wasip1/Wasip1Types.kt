@@ -3,12 +3,12 @@ package io.github.kotlinmania.mio.sys.wasip1
 import io.github.kotlinmania.mio.token.Token
 import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
-import io.github.kotlinmania.rustlang.core.net.TcpListener
-import io.github.kotlinmania.rustlang.core.net.TcpStream
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.result.Result
+import io.github.kotlinmania.rustlang.std.net.TcpListener
+import io.github.kotlinmania.rustlang.std.net.TcpStream
 import io.github.kotlinmania.wasi.EVENTRWFLAGS_FD_READWRITE_HANGUP
 import io.github.kotlinmania.wasi.EVENTTYPE_CLOCK
 import io.github.kotlinmania.wasi.EVENTTYPE_FD_READ
@@ -74,7 +74,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, io.github.
 
         public open fun fmt(f1: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
             run {
-                debugStructNew(f1, "EventFdReadwrite")
+                DebugStruct(f1, "EventFdReadwrite")
                     .field("nbytes", this.value.nbytes)
                     .field("flags", EventrwflagsDetails(this.value.flags))
                     .finish()
@@ -84,7 +84,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, io.github.
     debugDetail(TypeDetails(Eventtype), PartialEq::eq, EVENTTYPE_CLOCK, EVENTTYPE_FD_READ, EVENTTYPE_FD_WRITE)
     debugDetail(EventrwflagsDetails(Eventrwflags), ::checkFlag, EVENTRWFLAGS_FD_READWRITE_HANGUP)
     return run {
-        debugStructNew(f, "Event")
+        DebugStruct(f, "Event")
             .field("userdata", event.userdata)
             .field("error", event.error)
             .field("type", TypeDetails(event.type))

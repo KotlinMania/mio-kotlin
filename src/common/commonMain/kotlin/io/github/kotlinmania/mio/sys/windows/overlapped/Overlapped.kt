@@ -5,8 +5,8 @@ import io.github.kotlinmania.mio.sys.windows.event.Event
 import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.cell.UnsafeCell
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.windowssys.windows.win32.system.io.OverlappedEntry
 
@@ -23,7 +23,7 @@ public open class Overlapped internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugStructNew(f, "Overlapped").finish()
+            DebugStruct(f, "Overlapped").finish()
             Result.Ok<Unit, Error>(Unit)
         }
 

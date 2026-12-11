@@ -8,7 +8,7 @@ import io.github.kotlinmania.mio.log
 import io.github.kotlinmania.mio.sys.windows.selector.Selector
 import io.github.kotlinmania.mio.token.Token
 import io.github.kotlinmania.mio.trace
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.sync.atomic.AtomicBool
@@ -366,7 +366,7 @@ public open class Poll(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "Poll").finish()
+            DebugStruct(fmt, "Poll").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 
@@ -672,7 +672,7 @@ public open class Registry(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "Registry").finish()
+            DebugStruct(fmt, "Registry").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

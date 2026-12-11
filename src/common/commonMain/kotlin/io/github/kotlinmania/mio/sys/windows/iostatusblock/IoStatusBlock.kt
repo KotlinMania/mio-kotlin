@@ -1,8 +1,8 @@
 // port-lint: source sys/windows/io_status_block.rs
 package io.github.kotlinmania.mio.sys.windows.iostatusblock
 
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.windowssys.windows.win32.system.io.IoStatusBlock0
 
@@ -21,7 +21,7 @@ public open class IoStatusBlock(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugStructNew(f, "IoStatusBlock").finish()
+            DebugStruct(f, "IoStatusBlock").finish()
             Result.Ok<Unit, Error>(Unit)
         }
 

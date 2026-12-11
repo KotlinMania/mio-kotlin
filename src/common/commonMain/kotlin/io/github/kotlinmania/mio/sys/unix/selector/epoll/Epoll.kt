@@ -33,7 +33,7 @@ import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.convert.num.from
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.num.checkedAdd
 import io.github.kotlinmania.rustlang.core.ptr.MutPtr
@@ -203,7 +203,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, io.github.
     // Can't reference fields in packed structures.
     val eU64 = event.u64
     return run {
-        debugStructNew(f, "epoll_event")
+        DebugStruct(f, "epoll_event")
             .field("events", EventsDetails(event.events))
             .field("u64", eU64)
             .finish()

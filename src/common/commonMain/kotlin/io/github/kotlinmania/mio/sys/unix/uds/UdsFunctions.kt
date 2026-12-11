@@ -87,7 +87,7 @@ internal fun unixAddr(address: SocketAddr): Pair<SockaddrUn, SocklenT> {
     var addrlen = pathOffset(sockaddr) + addr.size
     // +1 for null byte at the end of the path, not needed for abstract
     // namespaces (which start with a null byte).
-    when (addr.first()) {
+    when (addr.firstOrNull()) {
         0u.toUByte() -> {}
         null -> {}
         else -> addrlen += 1

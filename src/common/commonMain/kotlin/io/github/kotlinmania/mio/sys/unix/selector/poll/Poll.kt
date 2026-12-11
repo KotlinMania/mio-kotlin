@@ -26,7 +26,7 @@ import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.U128
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CShort
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
@@ -475,7 +475,7 @@ public open class PollFd internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "pollfd")
+            DebugStruct(f, "pollfd")
                 .field("fd", this.value.fd)
                 .field("events", this.value.events)
                 .field("revents", this.value.revents)
@@ -647,7 +647,7 @@ public fun debugDetails(f: StringBuilder, event: Event): Result<Unit, io.github.
     fun checkEvents(got: PollFlagInt, want: PollFlagInt): Boolean = ((got.toInt() and want.toInt()).toShort()) != 0.toShort()
     debugDetail(EventsDetails(PollFlagInt), ::checkEvents, POLLIN, io.github.kotlinmania.mio.sys.unix.selector.poll.POLLPRI, POLLOUT, POLLRDNORM, io.github.kotlinmania.mio.sys.unix.selector.poll.POLLRDBAND, POLLWRNORM, io.github.kotlinmania.mio.sys.unix.selector.poll.POLLWRBAND, POLLERR, POLLHUP)
     return run {
-        debugStructNew(f, "poll_event")
+        DebugStruct(f, "poll_event")
             .field("token", event.token)
             .field("events", EventsDetails(event.events))
             .finish()
