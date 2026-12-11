@@ -1,7 +1,6 @@
 // port-lint: tests tests/interest.rs
 package io.github.kotlinmania.mio.interest
 
-import io.github.kotlinmania.mio.Interest
 import io.github.kotlinmania.rustlang.alloc.string.RustAllocString
 
 public class InterestTests {

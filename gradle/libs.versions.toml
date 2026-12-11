@@ -57,3 +57,16 @@ mio-commonMain = [
 rust-lang-commonMain = [
   "rust-lang-kotlin",
 ]
+mio-kotlin-net-featureTest = [
+  "env-logger-kotlin",
+  "libc-kotlin",
+  "log-kotlin",
+  "rand-kotlin",
+  "rust-lang-kotlin",
+  "windows-sys-kotlin",
+]
+mio-kotlin-os-ext-featureTest = [
+  "rand-kotlin",
+  "rust-lang-kotlin",
+  "windows-sys-kotlin",
+]
