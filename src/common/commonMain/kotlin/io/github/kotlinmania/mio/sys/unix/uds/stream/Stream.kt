@@ -1,10 +1,10 @@
 // port-lint: source sys/unix/uds/stream.rs
 package io.github.kotlinmania.mio.sys.unix.uds.stream
 
-import io.github.kotlinmania.libc.AF_UNIX
-import io.github.kotlinmania.libc.EINPROGRESS
-import io.github.kotlinmania.libc.SOCK_STREAM
-import io.github.kotlinmania.libc.connect
+import io.github.kotlinmania.libc.fuchsia.AF_UNIX
+import io.github.kotlinmania.libc.fuchsia.EINPROGRESS
+import io.github.kotlinmania.libc.fuchsia.SOCK_STREAM
+import io.github.kotlinmania.libc.fuchsia.connect
 import io.github.kotlinmania.mio.sys.unix.net.newSocket
 import io.github.kotlinmania.mio.sys.unix.uds.unixAddr
 import io.github.kotlinmania.rustlang.core.io.error.Error
@@ -21,7 +21,7 @@ public fun connectAddr(address: SocketAddr): Result<UnixStream, Error> {
     val sockaddr = (constPtrFromRustCast(unixAddress)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
     run {
         val matchVal = run {
-        val res = connect(fd, sockaddr, addrlen.toInt())
+        val res = connect(fd, sockaddr, addrlen)
         if (res < 0) {
             Result.Err<Result<Unit>, Error>(Error.lastOsError())
         } else {

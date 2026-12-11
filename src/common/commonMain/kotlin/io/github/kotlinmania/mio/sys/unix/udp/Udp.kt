@@ -1,10 +1,10 @@
 // port-lint: source sys/unix/udp.rs
 package io.github.kotlinmania.mio.sys.unix.udp
 
-import io.github.kotlinmania.libc.IPPROTO_IPV6
-import io.github.kotlinmania.libc.IPV6_V6ONLY
-import io.github.kotlinmania.libc.SOCK_DGRAM
-import io.github.kotlinmania.libc.getsockopt
+import io.github.kotlinmania.libc.fuchsia.IPPROTO_IPV6
+import io.github.kotlinmania.libc.fuchsia.IPV6_V6ONLY
+import io.github.kotlinmania.libc.fuchsia.SOCK_DGRAM
+import io.github.kotlinmania.libc.fuchsia.getsockopt
 import io.github.kotlinmania.mio.sys.unix.net.newIpSocket
 import io.github.kotlinmania.mio.sys.unix.net.socketAddr
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
@@ -26,7 +26,7 @@ public fun bind(addr: SocketAddr): Result<UdpSocket, Error> {
     val socket = UdpSocket.fromRawFd(fd)
     val (rawAddr, rawAddrLength) = socketAddr(addr)
     when (val tryResult = run {
-        val res = io.github.kotlinmania.libc.bind(fd, rawAddr.asPtr(), rawAddrLength.toInt())
+        val res = io.github.kotlinmania.libc.fuchsia.bind(fd, rawAddr.asPtr(), rawAddrLength)
         if (res < 0) {
             Result.Err<UdpSocket, Error>(Error.lastOsError())
         } else {

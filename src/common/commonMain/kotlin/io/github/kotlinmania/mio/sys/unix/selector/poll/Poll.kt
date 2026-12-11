@@ -1,20 +1,20 @@
 // port-lint: source sys/unix/selector/poll.rs
 package io.github.kotlinmania.mio.sys.unix.selector.poll
 
-import io.github.kotlinmania.libc.EAGAIN
-import io.github.kotlinmania.libc.NfdsT
-import io.github.kotlinmania.libc.POLLERR
-import io.github.kotlinmania.libc.POLLHUP
-import io.github.kotlinmania.libc.POLLIN
-import io.github.kotlinmania.libc.POLLOUT
-import io.github.kotlinmania.libc.POLLPRI
-import io.github.kotlinmania.libc.POLLRDBAND
-import io.github.kotlinmania.libc.POLLRDHUP
-import io.github.kotlinmania.libc.POLLRDNORM
-import io.github.kotlinmania.libc.POLLWRBAND
-import io.github.kotlinmania.libc.POLLWRNORM
-import io.github.kotlinmania.libc.Pollfd
 import io.github.kotlinmania.libc.cint.MAX
+import io.github.kotlinmania.libc.fuchsia.EAGAIN
+import io.github.kotlinmania.libc.fuchsia.NfdsT
+import io.github.kotlinmania.libc.fuchsia.POLLERR
+import io.github.kotlinmania.libc.fuchsia.POLLHUP
+import io.github.kotlinmania.libc.fuchsia.POLLIN
+import io.github.kotlinmania.libc.fuchsia.POLLOUT
+import io.github.kotlinmania.libc.fuchsia.POLLPRI
+import io.github.kotlinmania.libc.fuchsia.POLLRDBAND
+import io.github.kotlinmania.libc.fuchsia.POLLRDNORM
+import io.github.kotlinmania.libc.fuchsia.POLLWRBAND
+import io.github.kotlinmania.libc.fuchsia.POLLWRNORM
+import io.github.kotlinmania.libc.fuchsia.Pollfd
+import io.github.kotlinmania.libc.hermit.POLLRDHUP
 import io.github.kotlinmania.mio.interest.Interest
 import io.github.kotlinmania.mio.log
 import io.github.kotlinmania.mio.sys.unix.selector.poll.registerediosource.IoSourceState
@@ -53,6 +53,8 @@ import io.github.kotlinmania.rustlang.core.time.Duration
 import io.github.kotlinmania.rustlang.std.os.fd.RawFd
 import io.github.kotlinmania.rustlang.std.sync.nonpoison.condvar.Condvar
 import io.github.kotlinmania.rustlang.std.sync.nonpoison.mutex.Mutex
+import kotlin.experimental.and
+import kotlin.experimental.inv
 import kotlin.experimental.or
 import io.github.kotlinmania.mio.sys.unix.waker.selector.Waker as WakerInternal
 
@@ -175,12 +177,12 @@ public open class SelectorState internal constructor(
             if (numEvents == 0) {
                 return Result.Ok<Unit, Error>(Unit)
             }
-            val wakerEvents: Any?
+            val wakerEvents: Short
             val notified: Any?
             var numFdEvents: Int
             if (this.notifyWaker.fd() != null) {
                 wakerEvents = ((fds).deref().pollFds).get(0).value.revents
-                notified = wakerEvents != 0
+                notified = wakerEvents != 0.toShort()
                 numFdEvents = if (notified) {
                     numEvents - 1
                 } else {
@@ -226,17 +228,17 @@ public open class SelectorState internal constructor(
                         // Fd was removed while poll was running
                         continue
                     }
-                    if (pollFd.revents != 0) {
+                    if (pollFd.revents != 0.toShort()) {
                         // Store event
                         events.push(Event(token = fdData.token, events = pollFd.revents))
-                        if (pollFd.revents and (POLLHUP or POLLERR) != 0) {
+                        if ((pollFd.revents.toInt() and ((POLLHUP.toInt() or POLLERR.toInt()).toShort()).toInt()).toShort() != 0.toShort()) {
                             pendingRemoval.push(pollFd.fd)
                             closedRawFds.push(pollFd.fd)
                         }
                         // Remove the interest which just got triggered the IoSourceState's doIo
                         // wrapper used with this selector will add back the interest using
                         // reregister.
-                        pollFd.events = pollFd.events and pollFd.revents.inv()
+                        pollFd.events = pollFd.events and (pollFd.revents.toInt().inv()).toShort()
                         // Minor optimization to potentially avoid looping n times where n is the
                         // number of input fds (i.e. we might loop between m and n times where m is
                         // the number of fds with revents != 0).
@@ -573,7 +575,7 @@ internal fun poll(fds: MutableList<PollFd>, timeout: Duration?): Result<Int, Err
                     minOf(MAX_SAFE_TIMEOUT, toMs).toInt()
                 }); val optDefault3 = -1; optRecv3 ?: optDefault3 }
             val res1 = run {
-                val res = io.github.kotlinmania.libc.poll((fds.asMutPtr()).let { ptrSrc -> MutPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, ((fds.size as Any?) as NfdsT), timeout1)
+                val res = io.github.kotlinmania.libc.fuchsia.poll((fds.asMutPtr()).let { ptrSrc -> MutPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, ((fds.size as Any?) as NfdsT), timeout1)
                 if (res < 0) {
                     Result.Err<Result<Int>, Error>(Error.lastOsError())
                 } else {

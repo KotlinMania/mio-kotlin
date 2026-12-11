@@ -1,35 +1,35 @@
 // port-lint: source sys/unix/selector/event_ports.rs
 package io.github.kotlinmania.mio.sys.unix.selector.eventports
 
-import io.github.kotlinmania.libc.ENOENT
-import io.github.kotlinmania.libc.ETIME
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.NfdsT
-import io.github.kotlinmania.libc.POLLERR
-import io.github.kotlinmania.libc.POLLHUP
-import io.github.kotlinmania.libc.POLLIN
-import io.github.kotlinmania.libc.POLLOUT
-import io.github.kotlinmania.libc.POLLPRI
-import io.github.kotlinmania.libc.POLLRDBAND
-import io.github.kotlinmania.libc.POLLRDNORM
-import io.github.kotlinmania.libc.POLLWRBAND
-import io.github.kotlinmania.libc.POLLWRNORM
-import io.github.kotlinmania.libc.PORT_SOURCE_FD
-import io.github.kotlinmania.libc.PORT_SOURCE_USER
-import io.github.kotlinmania.libc.Pollfd
-import io.github.kotlinmania.libc.PortEvent
-import io.github.kotlinmania.libc.Timespec
-import io.github.kotlinmania.libc.UintptrT
 import io.github.kotlinmania.libc.clong.From
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.poll
-import io.github.kotlinmania.libc.portAssociate
-import io.github.kotlinmania.libc.portCreate
-import io.github.kotlinmania.libc.portDissociate
-import io.github.kotlinmania.libc.portGetn
-import io.github.kotlinmania.libc.portSend
+import io.github.kotlinmania.libc.fuchsia.ENOENT
+import io.github.kotlinmania.libc.fuchsia.ETIME
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.NfdsT
+import io.github.kotlinmania.libc.fuchsia.POLLERR
+import io.github.kotlinmania.libc.fuchsia.POLLHUP
+import io.github.kotlinmania.libc.fuchsia.POLLIN
+import io.github.kotlinmania.libc.fuchsia.POLLOUT
+import io.github.kotlinmania.libc.fuchsia.POLLPRI
+import io.github.kotlinmania.libc.fuchsia.POLLRDBAND
+import io.github.kotlinmania.libc.fuchsia.POLLRDNORM
+import io.github.kotlinmania.libc.fuchsia.POLLWRBAND
+import io.github.kotlinmania.libc.fuchsia.POLLWRNORM
+import io.github.kotlinmania.libc.fuchsia.Pollfd
+import io.github.kotlinmania.libc.fuchsia.Timespec
+import io.github.kotlinmania.libc.fuchsia.UintptrT
+import io.github.kotlinmania.libc.fuchsia.fcntl
+import io.github.kotlinmania.libc.fuchsia.poll
 import io.github.kotlinmania.libc.timet.MAX
+import io.github.kotlinmania.libc.unix.solarish.PORT_SOURCE_FD
+import io.github.kotlinmania.libc.unix.solarish.PORT_SOURCE_USER
+import io.github.kotlinmania.libc.unix.solarish.PortEvent
+import io.github.kotlinmania.libc.unix.solarish.portAssociate
+import io.github.kotlinmania.libc.unix.solarish.portCreate
+import io.github.kotlinmania.libc.unix.solarish.portDissociate
+import io.github.kotlinmania.libc.unix.solarish.portGetn
+import io.github.kotlinmania.libc.unix.solarish.portSend
 import io.github.kotlinmania.mio.interest.Interest
 import io.github.kotlinmania.mio.log
 import io.github.kotlinmania.mio.sys.unix.selector.eventports.registerediosource.IoSourceState
@@ -314,7 +314,7 @@ public open class SelectorState internal constructor(
                 val pollEvents =
                     pollFds1.removeFirstOrNull()?.let({ pollFd ->
                         check(pollFd.fd == fd1)
-                        if (pollFd.revents == 0) {
+                        if (pollFd.revents == 0.toShort()) {
                             null
                         } else {
                             CInt.from(pollFd.revents)

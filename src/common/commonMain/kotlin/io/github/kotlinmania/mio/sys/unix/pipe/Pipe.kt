@@ -1,15 +1,15 @@
 // port-lint: source sys/unix/pipe.rs
 package io.github.kotlinmania.mio.sys.unix.pipe
 
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.F_SETFL
-import io.github.kotlinmania.libc.O_CLOEXEC
-import io.github.kotlinmania.libc.O_NONBLOCK
-import io.github.kotlinmania.libc.close
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.pipe
-import io.github.kotlinmania.libc.pipe2
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.F_SETFL
+import io.github.kotlinmania.libc.fuchsia.O_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.O_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.close
+import io.github.kotlinmania.libc.fuchsia.fcntl
+import io.github.kotlinmania.libc.fuchsia.pipe
+import io.github.kotlinmania.libc.fuchsia.pipe2
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.withStackFrame

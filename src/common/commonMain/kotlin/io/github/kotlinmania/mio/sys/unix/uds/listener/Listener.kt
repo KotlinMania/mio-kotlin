@@ -1,19 +1,19 @@
 // port-lint: source sys/unix/uds/listener.rs
 package io.github.kotlinmania.mio.sys.unix.uds.listener
 
-import io.github.kotlinmania.libc.AF_UNIX
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.F_SETFL
-import io.github.kotlinmania.libc.O_NONBLOCK
-import io.github.kotlinmania.libc.SOCK_CLOEXEC
-import io.github.kotlinmania.libc.SOCK_NONBLOCK
-import io.github.kotlinmania.libc.SOCK_STREAM
-import io.github.kotlinmania.libc.SOMAXCONN
-import io.github.kotlinmania.libc.accept4
-import io.github.kotlinmania.libc.bind
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.listen
+import io.github.kotlinmania.libc.fuchsia.AF_UNIX
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.F_SETFL
+import io.github.kotlinmania.libc.fuchsia.O_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOCK_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.SOCK_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOCK_STREAM
+import io.github.kotlinmania.libc.fuchsia.SOMAXCONN
+import io.github.kotlinmania.libc.fuchsia.accept4
+import io.github.kotlinmania.libc.fuchsia.bind
+import io.github.kotlinmania.libc.fuchsia.fcntl
+import io.github.kotlinmania.libc.fuchsia.listen
 import io.github.kotlinmania.mio.net.uds.stream.UnixStream
 import io.github.kotlinmania.mio.sys.unix.net.newSocket
 import io.github.kotlinmania.mio.sys.unix.uds.pathOffset
@@ -43,7 +43,7 @@ public fun bindAddr(address: SocketAddr): Result<UnixListener, Error> {
     val (unixAddress, addrlen) = unixAddr(address)
     val sockaddr = (constPtrFromRustCast(unixAddress)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
     when (val tryResult = run {
-        val res = bind(fd, sockaddr, addrlen.toInt())
+        val res = bind(fd, sockaddr, addrlen)
         if (res < 0) {
             Result.Err<UnixListener, Error>(Error.lastOsError())
         } else {
@@ -95,7 +95,7 @@ public fun accept(listener: UnixListener): Result<Pair<UnixStream, SocketAddr>, 
         // Emscripten's `accept4(2)` ignores its flags argument.
         val socket1 =
             run {
-                val res1 = io.github.kotlinmania.libc.accept(listener.asRawFd(), (MutPtr(localStorageL61C4.rawAddress)).let { ptrSrc -> MutPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, localStorageL63C4)
+                val res1 = io.github.kotlinmania.libc.fuchsia.accept(listener.asRawFd(), (MutPtr(localStorageL61C4.rawAddress)).let { ptrSrc -> MutPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, localStorageL63C4)
                 if (res1 < 0) {
                     Result.Err<Pair<UnixStream, SocketAddr>, Error>(Error.lastOsError())
                 } else {

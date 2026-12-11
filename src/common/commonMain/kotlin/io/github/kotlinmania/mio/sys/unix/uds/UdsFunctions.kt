@@ -1,16 +1,16 @@
 package io.github.kotlinmania.mio.sys.unix.uds
 
-import io.github.kotlinmania.libc.AF_UNIX
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.F_SETFL
-import io.github.kotlinmania.libc.O_NONBLOCK
-import io.github.kotlinmania.libc.SOCK_CLOEXEC
-import io.github.kotlinmania.libc.SOCK_NONBLOCK
-import io.github.kotlinmania.libc.SockaddrUn
-import io.github.kotlinmania.libc.SocklenT
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.socketpair
+import io.github.kotlinmania.libc.fuchsia.AF_UNIX
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.F_SETFL
+import io.github.kotlinmania.libc.fuchsia.O_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOCK_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.SOCK_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SockaddrUn
+import io.github.kotlinmania.libc.fuchsia.SocklenT
+import io.github.kotlinmania.libc.fuchsia.fcntl
+import io.github.kotlinmania.libc.fuchsia.socketpair
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts

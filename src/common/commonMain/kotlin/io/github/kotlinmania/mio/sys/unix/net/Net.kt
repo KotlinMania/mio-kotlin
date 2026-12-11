@@ -1,26 +1,26 @@
 // port-lint: source sys/unix/net.rs
 package io.github.kotlinmania.mio.sys.unix.net
 
-import io.github.kotlinmania.libc.AF_INET
-import io.github.kotlinmania.libc.AF_INET6
-import io.github.kotlinmania.libc.FD_CLOEXEC
-import io.github.kotlinmania.libc.F_SETFD
-import io.github.kotlinmania.libc.F_SETFL
-import io.github.kotlinmania.libc.In6Addr
-import io.github.kotlinmania.libc.InAddr
-import io.github.kotlinmania.libc.O_NONBLOCK
-import io.github.kotlinmania.libc.SOCK_CLOEXEC
-import io.github.kotlinmania.libc.SOCK_NONBLOCK
-import io.github.kotlinmania.libc.SOL_SOCKET
-import io.github.kotlinmania.libc.SO_NOSIGPIPE
-import io.github.kotlinmania.libc.SockaddrIn
-import io.github.kotlinmania.libc.SockaddrIn6
-import io.github.kotlinmania.libc.SockaddrStorage
-import io.github.kotlinmania.libc.SocklenT
-import io.github.kotlinmania.libc.close
-import io.github.kotlinmania.libc.fcntl
-import io.github.kotlinmania.libc.setsockopt
-import io.github.kotlinmania.libc.socket
+import io.github.kotlinmania.libc.fuchsia.AF_INET
+import io.github.kotlinmania.libc.fuchsia.AF_INET6
+import io.github.kotlinmania.libc.fuchsia.FD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.F_SETFD
+import io.github.kotlinmania.libc.fuchsia.F_SETFL
+import io.github.kotlinmania.libc.fuchsia.In6Addr
+import io.github.kotlinmania.libc.fuchsia.InAddr
+import io.github.kotlinmania.libc.fuchsia.O_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOCK_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.SOCK_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.SOL_SOCKET
+import io.github.kotlinmania.libc.fuchsia.SockaddrIn
+import io.github.kotlinmania.libc.fuchsia.SockaddrIn6
+import io.github.kotlinmania.libc.fuchsia.SockaddrStorage
+import io.github.kotlinmania.libc.fuchsia.SocklenT
+import io.github.kotlinmania.libc.fuchsia.close
+import io.github.kotlinmania.libc.fuchsia.fcntl
+import io.github.kotlinmania.libc.fuchsia.setsockopt
+import io.github.kotlinmania.libc.fuchsia.socket
+import io.github.kotlinmania.libc.unix.newlib.SO_NOSIGPIPE
 import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
 import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
@@ -67,7 +67,7 @@ public fun newSocket(domain: CInt, socketType: CInt): Result<CInt, Error> {
         }) { is Result.Ok<*, *> -> tryResult.okValue(); is Result.Err<*, *> -> return Result.Err<CInt, Error>(tryResult.errValue()) }
     // Mimic `libstd` and set `SO_NOSIGPIPE` on apple systems.
     when (val matchVal = run {
-        val res1 = setsockopt(socket, SOL_SOCKET, SO_NOSIGPIPE, (constPtrFromRustCast(1)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, (sizeOf<CInt>(typeLayoutT = PrimitiveLayouts.I32).toUInt()).toInt())
+        val res1 = setsockopt(socket, SOL_SOCKET, SO_NOSIGPIPE, (constPtrFromRustCast(1)).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }, sizeOf<CInt>(typeLayoutT = PrimitiveLayouts.I32).toUInt())
         if (res1 < 0) {
             Result.Err<CInt, Error>(Error.lastOsError())
         } else {

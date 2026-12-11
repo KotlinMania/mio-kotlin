@@ -3,9 +3,9 @@
 
 package io.github.kotlinmania.mio.sys.unix.waker.eventfd
 
-import io.github.kotlinmania.libc.EFD_CLOEXEC
-import io.github.kotlinmania.libc.EFD_NONBLOCK
-import io.github.kotlinmania.libc.eventfd
+import io.github.kotlinmania.libc.fuchsia.EFD_CLOEXEC
+import io.github.kotlinmania.libc.fuchsia.EFD_NONBLOCK
+import io.github.kotlinmania.libc.fuchsia.eventfd
 import io.github.kotlinmania.mio.interest.Interest
 import io.github.kotlinmania.mio.sys.windows.selector.Selector
 import io.github.kotlinmania.mio.token.Token
@@ -110,7 +110,7 @@ public open class Waker(
             val flags = EFD_CLOEXEC or EFD_NONBLOCK
             val fd =
                 when (val tryResult = run {
-                    val res = eventfd(0, flags)
+                    val res = eventfd(0uL, flags)
                     if (res < 0) {
                         Result.Err<Waker, Error>(Error.lastOsError())
                     } else {
